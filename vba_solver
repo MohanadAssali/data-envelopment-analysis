@@ -1,0 +1,15 @@
+Sub solverdmu() ' manually solve the initial values to make sure the process is correct.
+    Dim ws As Worksheet, r As Long
+    Set ws = ActiveSheet
+    Application.ScreenUpdating = False
+    For r = 11 To 35 ' our range
+        ws.Range("G45").Formula = "=" & ws.Cells(r, "J").Address(False, False) ' constraints
+        ws.Range("E43").Formula = "=" & ws.Cells(r, "K").Address(False, False)
+        SolverSolve UserFinish:=True ' run solver with no popups    , run solver
+        ws.Cells(r, "P").Value = ws.Cells(r, "I").Value ' save results
+        ws.Range(ws.Cells(r, "Q"), ws.Cells(r, "U")).Value = ws.Range("B41:F41").Value
+    Next r
+    Application.CutCopyMode = False
+    Application.ScreenUpdating = True
+    MsgBox "finished solving dmus", vbInformation
+End Sub
